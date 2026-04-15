@@ -1,0 +1,34 @@
+# Project X: Project Name
+
+* Author: Will Hutch
+* Class: CS121 Section X
+* Semester: Fall 2025
+
+## Overview
+
+allows a user to play minesweeper in a GUI from the console. 
+
+## Compiling and Using
+
+You start in the top left, it will be marked with an X for you. you simply
+click any square to your left, your right, below you or above you. a color key for each square clicked is in the left panel. the aim is to reach the bottom right corner.
+
+## Discussion
+
+I struggled with the logic for the path and applying it to my panel class. it took alot of tries and a lot of time lookign over the RandomPath class.
+
+## Testing
+
+I played the game to success and lost to make sure it worked
+
+
+## Sources used
+
+If you used any sources outside of the lecture notes, class lab files,
+or text book you need to list them here. If you looked something up on
+stackoverflow.com and fail to cite it in this section it will be
+considered plagiarism and be dealt with accordingly. So be safe CITE!
+[Here is some help creating links](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#links)
+
+----------
+This README template is using Markdown. To preview your README output, you can copy your file contents to a Markdown editor/previewer such as [https://stackedit.io/editor](https://stackedit.io/editor).
