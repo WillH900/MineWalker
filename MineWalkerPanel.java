@@ -7,7 +7,7 @@ import javax.swing.JOptionPane;
 import javax.swing.BorderFactory;
 import java.awt.Color;
 import java.awt.Point;
-
+ 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -206,6 +206,7 @@ public class MineWalkerPanel extends JPanel {
                 if (clickedTile.isMine() && clickedTile.isHidden()) {
                 clickedTile.setHidden(false);
                 clickedTile.setBackground(Color.BLACK);
+                clickedTile.setText("M");
                 clickedTile.setEnabled(false); 
                 lives--;
                 livesLabel.setText("Lives: " + lives);
@@ -213,6 +214,9 @@ public class MineWalkerPanel extends JPanel {
                     if (clickedTile.isHidden()) {
                         clickedTile.setHidden(false);
                         
+                        int neighbors = clickedTile.getNumMineNeighbors();
+                        clickedTile.setText(neighbors == 0 ? "" : String.valueOf(neighbors));
+
                         switch (clickedTile.getNumMineNeighbors()) {
                             case 0:
                                 clickedTile.setBackground(Color.GREEN);
@@ -231,7 +235,16 @@ public class MineWalkerPanel extends JPanel {
                                 break;
                         }
                     }
-                    tileButtons[playerRow][playerCol].setText("");
+                    //tileButtons[playerRow][playerCol].setText("");
+                    TileButton oldTile = tileButtons[playerRow][playerCol];
+
+                    if (!oldTile.isMine()) {
+                        int n = oldTile.getNumMineNeighbors();
+                        oldTile.setText(n == 0 ? "" : String.valueOf(n));
+                    } else {
+                        oldTile.setText("M");
+                    }
+
                     playerRow = row;
                     playerCol = col;
                     tileButtons[playerRow][playerCol].setText("X");
@@ -257,6 +270,7 @@ public class MineWalkerPanel extends JPanel {
                         if (tile.isMine() && tile.isHidden()) {
                             tile.setHidden(false);
                             tile.setBackground(Color.BLACK);
+                            
                         }
                     }
                 }
